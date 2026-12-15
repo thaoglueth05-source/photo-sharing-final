@@ -5,7 +5,7 @@
  * @param {object} options  Optional fetch options.
  * @returns {Promise}       Promise that resolves to the data or null on error.
  */
-const BACKEND_URL = "http://localhost:8081"; // change to "http://localhost:8081" for local development
+const BACKEND_URL = "https://didactic-journey-p7rj7wrggrx7frxv9-8081.app.github.dev"; // change to "http://localhost:8081" for local development
 
 async function fetchModel(url, options = {}) {
   try {
@@ -35,7 +35,7 @@ async function fetchModel(url, options = {}) {
     return await response.text();
   } catch (error) {
     console.error("Error fetching model:", error);
-    throw error; // rethrow so callers can handle
+    throw error; 
   }
 }
 

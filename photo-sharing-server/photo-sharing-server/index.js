@@ -29,13 +29,15 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   session({
     secret: process.env.SESSION_SECRET || "photo-sharing-secret",
-    resave: false,
-    saveUninitialized: false,
+    resave: true,
+    saveUninitialized: true,
     cookie: {
-      secure: false, // set true if using https
+      secure: true, // set true if using https
       httpOnly: true,
+      sameSite: "none",
       maxAge: 24 * 60 * 60 * 1000, // 1 day
     },
+    proxy:true,
   })
 );
 
