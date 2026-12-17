@@ -15,9 +15,8 @@ function AppContent() {
   const [loggedInUser, setLoggedInUser] = useState(null);
   const location = useLocation();
 
-  // Try to restore session on load (optional, since we use cookies, but for simplicity we rely on login)
+  // Try to restore session on load 
   useEffect(() => {
-    // Could check /admin/status or similar, but for now start logged out
     const saved = localStorage.getItem("loggedInUser");
     if (saved) {
       try {
